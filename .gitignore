@@ -1,0 +1,15 @@
+# Dependencies (none required, but just in case you add tooling later)
+node_modules/
+package-lock.json
+
+# Editor / OS cruft
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+npm-debug.log*

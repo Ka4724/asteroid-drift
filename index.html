@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asteroid Drift — a vanilla JS canvas game</title>
+  <meta name="description" content="A retro vector-graphics asteroid shooter built with vanilla JavaScript and the HTML5 Canvas API. No frameworks, no build step." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🚀</text></svg>" />
+</head>
+<body>
+
+  <main class="shell">
+
+    <header class="hud">
+      <div class="hud__group">
+        <span class="hud__label">Score</span>
+        <span class="hud__value" id="score">0</span>
+      </div>
+      <div class="hud__group">
+        <span class="hud__label">Best</span>
+        <span class="hud__value" id="best">0</span>
+      </div>
+      <div class="hud__group">
+        <span class="hud__label">Wave</span>
+        <span class="hud__value" id="wave">1</span>
+      </div>
+      <div class="hud__group">
+        <span class="hud__label">Lives</span>
+        <span class="hud__value hud__value--lives" id="lives"></span>
+      </div>
+    </header>
+
+    <!-- The game is drawn entirely into this one canvas element. -->
+    <div class="stage">
+      <canvas id="game" width="900" height="600" aria-label="Asteroid Drift game area"></canvas>
+
+      <!-- Overlays sit on top of the canvas. We show/hide them by toggling
+           the .is-hidden class from JavaScript instead of redrawing text. -->
+      <div class="overlay" id="overlay-start">
+        <h1 class="overlay__title">ASTEROID<span>DRIFT</span></h1>
+        <p class="overlay__sub">Vector survival in a very crowded belt.</p>
+        <ul class="controls">
+          <li><kbd>&larr;</kbd> <kbd>&rarr;</kbd> <span>rotate</span></li>
+          <li><kbd>&uarr;</kbd> <span>thrust</span></li>
+          <li><kbd>Space</kbd> <span>fire</span></li>
+          <li><kbd>Shift</kbd> <span>hyperspace</span></li>
+          <li><kbd>P</kbd> <span>pause</span></li>
+          <li><kbd>M</kbd> <span>mute</span></li>
+        </ul>
+        <button class="btn" id="btn-start" type="button">Start Game</button>
+      </div>
+
+      <div class="overlay is-hidden" id="overlay-pause">
+        <h2 class="overlay__title overlay__title--small">PAUSED</h2>
+        <p class="overlay__sub">Press <kbd>P</kbd> to resume.</p>
+      </div>
+
+      <div class="overlay is-hidden" id="overlay-over">
+        <h2 class="overlay__title overlay__title--small">GAME OVER</h2>
+        <p class="overlay__sub" id="final-line">You scored 0 points.</p>
+        <button class="btn" id="btn-restart" type="button">Play Again</button>
+      </div>
+    </div>
+
+    <footer class="credits">
+      <p>Built with vanilla JavaScript + Canvas 2D. No frameworks, no build step.</p>
+    </footer>
+
+  </main>
+
+  <!-- type="module" lets us split the code into small, focused files
+       and import them where they're needed. -->
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

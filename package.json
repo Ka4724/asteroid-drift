@@ -1,0 +1,13 @@
+{
+  "name": "asteroid-drift",
+  "version": "1.0.0",
+  "description": "A retro vector-graphics asteroid shooter built with vanilla JavaScript and the HTML5 Canvas API. No frameworks, no build step, no dependencies.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/game.test.mjs",
+    "start": "npx --yes serve ."
+  },
+  "keywords": ["javascript", "canvas", "game", "vanilla-js", "html5", "web-audio"],
+  "license": "MIT"
+}
