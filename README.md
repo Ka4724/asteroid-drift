@@ -122,23 +122,6 @@ Open `src/config.js`. Every number that affects feel lives there — ship accele
 
 ---
 
-## Deploy to GitHub Pages
-
-```bash
-git init
-git add .
-git commit -m "Asteroid Drift: vanilla JS canvas game"
-git branch -M main
-git remote add origin https://github.com/Ka4724/asteroid-drift.git
-git push -u origin main
-```
-
-Then on GitHub: **Settings → Pages → Source: Deploy from a branch → `main` / `root` → Save.**
-
-Your game will be live at `https://Ka4724.github.io/asteroid-drift/` within a minute or two. No build configuration needed — that's the upside of having no build step.
-
----
-
 ## License
 
 MIT — see [LICENSE](LICENSE).
